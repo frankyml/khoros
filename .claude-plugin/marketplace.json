@@ -1,0 +1,11 @@
+{
+  "name": "khoros-local",
+  "owner": { "name": "frankyml" },
+  "plugins": [
+    {
+      "name": "khoros",
+      "source": "./plugin",
+      "description": "Quality gate: the agent cannot stop on code it broke or tests it weakened; large changes get a fresh-context review."
+    }
+  ]
+}

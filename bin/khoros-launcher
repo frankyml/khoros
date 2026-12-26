@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""khoros launcher: run the installed Khoros plugin, never a working copy.
+
+Install it as the `khoros` on your PATH (a copy, not a symlink, so editing this repo changes nothing):
+
+    install -m 755 bin/khoros-launcher ~/.local/bin/khoros
+
+It runs bin/khoros of the newest Khoros version Claude Code has installed (`claude plugin update
+khoros@khoros-local` switches it), else the Antigravity install. KHOROS_HOME=<plugin dir> runs that copy
+instead, for trying a development build on purpose.
+"""
+# khoros-launcher (khoros doctor looks for this line)
+import json
+import os
+import sys
+from pathlib import Path
+
+
+def version_key(v):
+    return tuple(int(x) if x.isdigit() else 0 for x in str(v).split("."))
+
+
+def candidates():
+    home = os.environ.get("KHOROS_HOME")
+    if home:
+        yield Path(home).expanduser(), "KHOROS_HOME"
+        return
+    try:
+        data = json.loads((Path.home() / ".claude" / "plugins" / "installed_plugins.json").read_text())
+        entries = [e for k, v in (data.get("plugins") or data).items() if k.split("@")[0] == "khoros"
+                   for e in (v if isinstance(v, list) else [v]) if isinstance(e, dict)]
+        for e in sorted(entries, key=lambda e: version_key(e.get("version")), reverse=True):
+            if e.get("installPath"):
+                yield Path(e["installPath"]), f"Claude Code plugin {e.get('version', '?')}"
+    except (OSError, ValueError, AttributeError):
+        pass
+    yield Path.home() / ".gemini" / "config" / "plugins" / "khoros", "Antigravity plugin"
+
+
+def main():
+    for root, source in candidates():
+        target = root / "bin" / "khoros"
+        if target.is_file():
+            os.environ["KHOROS_LAUNCHED_FROM"] = source
+            os.execv(sys.executable, [sys.executable, str(target), *sys.argv[1:]])
+    sys.exit("khoros: no installed Khoros plugin found. Install it: claude plugin install khoros@khoros-local "
+             "(or set KHOROS_HOME to a plugin directory).")
+
+
+if __name__ == "__main__":
+    main()

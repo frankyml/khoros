@@ -1,0 +1,10 @@
+# Khoros configuration (only this file lives in the project)
+verify:
+  gate: on              # on | off: the Stop gate (KHOROS_GATE=off disables it for one session)
+  test_command: "python3 tests/run_parallel.py"   # tests/unit, one process per test class
+  lint_commands: []     # e.g. ["./gradlew detekt"]: run at Stop, must exit 0
+  test_timeout: 240     # seconds per test command
+  gate_budget: 270      # seconds for the whole Stop gate; keep below the hook timeout (300)
+  max_stop_blocks: 3
+  review: on            # ask for /code-review at delivery
+  review_min_lines: 40  # changed code lines that trigger a review request

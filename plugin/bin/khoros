@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+"""khoros: the CLI's entry point. Its code is khoros.py beside it, loaded as a module so that Python keeps its
+compiled form (__pycache__) instead of compiling 3,000 lines at every call (about a third of a call's start-up)."""
+import importlib.machinery
+import importlib.util
+import sys
+from pathlib import Path
+
+if __name__ == "__main__":
+    _path = Path(__file__).resolve().with_name("khoros.py")
+    _loader = importlib.machinery.SourceFileLoader("khoros_cli", str(_path))
+    _mod = importlib.util.module_from_spec(importlib.util.spec_from_loader("khoros_cli", _loader))
+    sys.modules["khoros_cli"] = _mod
+    _loader.exec_module(_mod)
+    sys.exit(_mod.main())

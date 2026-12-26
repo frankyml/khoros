@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Khoros</title>
+<meta http-equiv="Content-Security-Policy" content="@@CSP@@">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light;--bg:#fff;--soft:#f6f7f9;--line:#e6e8ec;--ink:#14171c;--mid:#5b626d;--w:#257de0;--g:#f47230;--r:#00b894;--y:#c3c8d0;--you:#b4234d;--youbg:#fdf2f5;--ok:#0b7a55}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Geist,Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;text-align:start}
+:focus-visible{outline:2px solid var(--w);outline-offset:2px;border-radius:8px}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h2{font-size:15px;font-weight:600}.mid{color:var(--mid)}.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px 80px}
+header{display:flex;align-items:center;gap:26px;height:68px}
+.brand{font-weight:600;font-size:17px;display:flex;gap:10px;align-items:center}.brand svg{display:block}
+.proj{display:flex;gap:6px;align-items:center;padding:7px 12px;border-radius:10px;font-weight:500}.proj:hover{background:var(--soft)}
+nav{display:flex;gap:4px}nav button{padding:8px 14px;border-radius:10px;color:var(--mid);font-weight:500}nav button[aria-current=page]{background:var(--soft);color:var(--ink)}
+.live{margin-inline-start:auto;display:flex;gap:8px;align-items:center;color:var(--mid);font-size:14px;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--y);flex:none}.dot.on{background:var(--r);box-shadow:0 0 0 4px #00b89422}.dot.stop{background:var(--you)}
+.menu{position:absolute;z-index:20;margin-top:6px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px #14171c1f;padding:8px;width:310px;top:56px}
+.menu li{padding:10px 12px;border-radius:10px;display:grid;grid-template-columns:1fr auto;gap:0 10px}.menu li.on{background:var(--soft)}.menu small{color:var(--mid);font-size:13px;grid-column:1/-1}
+.head{display:grid;grid-template-columns:1fr auto;gap:20px 48px;align-items:end;padding:30px 0 26px}
+h1{font-size:clamp(27px,3.4vw,40px);line-height:1.12;font-weight:500;letter-spacing:-.022em;text-wrap:balance}
+h1 span{color:var(--mid)}
+.figs{display:flex;gap:34px}.figs div{white-space:nowrap}.figs b{display:block;font-size:23px;font-weight:500;letter-spacing:-.01em;line-height:1.2}.figs small{font-size:13px;color:var(--mid)}
+.need{display:grid;gap:12px;margin-bottom:26px}
+.ask{background:var(--youbg);border-radius:18px;padding:20px 22px;display:grid;gap:12px}
+.ask .t{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.ask h3{font-size:18px;font-weight:600;line-height:1.35}.ask .since{color:var(--you);font-weight:500;font-size:14px;white-space:nowrap}
+.ask form{display:flex;gap:10px}.ask textarea{flex:1;border:1px solid #ecd0d9;background:#fff;border-radius:12px;padding:11px 14px;resize:vertical;min-height:46px;height:46px;font-size:16px}
+.btn{background:var(--ink);color:#fff;border-radius:12px;padding:11px 18px;font-weight:500;white-space:nowrap;min-height:44px}.btn.quiet{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}.btn.small{min-height:36px;padding:6px 13px;border-radius:10px;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+details summary{cursor:pointer;color:var(--mid);font-size:14px}details p{font-size:14px;color:var(--mid);margin-top:6px;overflow-wrap:anywhere}
+.day{border:1px solid var(--line);border-radius:20px;padding:18px 22px 16px;margin-bottom:34px}
+.bar{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.key{display:flex;gap:16px;font-size:13px;color:var(--mid);flex-wrap:wrap}.key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px}
+.lanes{position:relative;display:grid;gap:10px;padding-bottom:26px}
+.lane{position:relative;height:62px;background:var(--soft);border-radius:12px}
+.blk{position:absolute;top:0;height:62px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px var(--line);padding:8px 8px 0;overflow:hidden}
+.blk:hover{box-shadow:0 0 0 1.5px var(--ink);z-index:3}.blk span{position:absolute;top:9px;left:8px;right:8px;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:21px}
+.blk em{position:absolute;left:8px;right:8px;bottom:10px;height:14px}.sg{position:absolute;top:0;bottom:0;border-radius:3px;box-shadow:0 0 0 1px #fff}
+.w{background:var(--w)}.g{background:var(--g)}.r{background:var(--r)}.y{background:repeating-linear-gradient(135deg,#c3c8d0 0 3px,#e9ebef 3px 6px)}
+.sg.now{animation:pulse 1.8s ease-in-out infinite}@keyframes pulse{50%{opacity:.62}}
+.tick{position:absolute;bottom:0;font-size:12.5px;color:var(--mid);transform:translateX(-50%)}.tick:first-of-type{transform:none}
+.nowl{position:absolute;top:-4px;bottom:22px;width:2px;background:var(--ink);border-radius:2px;z-index:4;pointer-events:none}
+.pz{position:absolute;top:0;bottom:26px;z-index:2;border-radius:12px;background:repeating-linear-gradient(135deg,#f0dfe5 0 5px,#fbf3f6 5px 10px);display:grid;place-items:center;font-size:13px;color:var(--you);text-align:center;padding:4px;overflow:hidden}
+.shell{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:start}.rail{display:grid;gap:30px}
+.lim{border:1px solid var(--line);border-radius:20px;padding:18px 20px}.lim h2{display:flex;justify-content:space-between}
+.lw{padding-top:16px}.lw+.lw{margin-top:16px;border-top:1px solid var(--line)}.lw .u{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.lw .u b{font-size:21px;font-weight:500}
+.track{display:block;height:8px;border-radius:4px;background:#eceef1;margin:8px 0 9px;overflow:hidden}.track i{display:block;height:100%;border-radius:4px;background:var(--ink);transition:width .6s}.lw.mid2 .track i{background:#f2a600}.lw.high .track i{background:var(--you)}
+.lw p{font-size:13.5px;color:var(--mid)}.lw .pace{color:var(--ink)}.lw.high .pace{color:var(--you);font-weight:500}.lim .foot{font-size:13px;color:var(--mid);margin-top:16px}.stack{display:grid;gap:12px;align-content:start}.gap{margin-top:30px}
+.job{display:block;width:100%;border:1px solid var(--line);border-radius:18px;padding:18px 20px}.job:hover,.card:hover{border-color:#b9bfc9}
+.job .t{display:flex;justify-content:space-between;gap:14px;margin-bottom:12px}.job strong,.card strong{font-weight:500;font-size:16px;line-height:1.35;display:block}
+.id{font-size:13px;color:var(--mid)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:13px;color:var(--mid)}.steps li::before{content:"";display:block;height:5px;border-radius:3px;background:#eceef1;margin-bottom:7px;transition:background .5s}
+.steps .d::before{background:var(--ink)}.steps .c{color:var(--ink);font-weight:500}.steps .c.w::before{background:var(--w)}.steps .c.g::before{background:var(--g)}.steps .c.r::before{background:var(--r)}.steps li{background:none!important}
+.line{display:grid;grid-template-columns:50px 1fr;gap:4px 12px;padding:10px 0;border-top:1px solid var(--line);width:100%}.line:first-child{border-top:0}.line time{color:var(--mid);font-size:13.5px;padding-top:1px}
+.line b{font-weight:500}.line.land b{color:var(--ok)}.line.ask0 b{color:var(--you)}
+.nx{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.nx:first-child{border-top:0}
+.empty{color:var(--mid);padding:14px 0}
+/* work */
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 18px}.tools input{flex:1 1 260px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:16px;min-height:44px}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:4px}.seg button{padding:7px 14px;border-radius:9px;color:var(--mid);font-weight:500;font-size:14px;white-space:nowrap}.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px #14171c22}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) 190px 180px 74px 66px;gap:18px;align-items:center;width:100%;padding:12px 10px;border-top:1px solid var(--line)}.tr:hover{background:var(--soft)}.tr strong{font-weight:500;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini{display:flex;height:8px;gap:1px;border-radius:4px;overflow:hidden}.mini i{display:block;min-width:1px}.tr>:nth-child(n+4){text-align:end}
+/* insights */
+.share{display:flex;gap:3px;height:52px;margin:6px 0 12px}.share div{border-radius:8px;min-width:4px;transition:flex-basis .6s}
+.sl{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:38px}.sl b{display:block;font-size:25px;font-weight:500}
+.br{display:grid;grid-template-columns:minmax(0,270px) 1fr 62px;gap:16px;align-items:center;padding:6px 0;width:100%}.br:hover strong{text-decoration:underline}.br strong{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.br .mini{height:16px;gap:2px;overflow:visible}.br .mini i{border-radius:3px}
+.nx>:last-child{flex:none}
+/* panel */
+.panel{position:fixed;inset:0 0 0 auto;width:min(560px,100vw);background:#fff;z-index:40;box-shadow:-20px 0 60px #14171c24;overflow:auto;padding:26px 30px 60px;overscroll-behavior:contain}
+.x{position:sticky;top:0;float:inline-end;width:44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:20px;line-height:1}
+.story h3{font-size:25px;font-weight:500;letter-spacing:-.01em;line-height:1.2;margin:6px 0 10px;text-wrap:balance}.story h2{margin:26px 0 8px}
+.st{display:grid;grid-template-columns:50px 12px 1fr auto;gap:12px;align-items:center;padding:6px 0}.st i{width:12px;height:12px;border-radius:4px}.st time{color:var(--mid);font-size:13.5px}
+.bul li{padding:8px 0;border-top:1px solid var(--line);font-size:14.5px;overflow-wrap:anywhere}.bul li:first-child{border:0}.sev{font-weight:500}.sev.high{color:var(--you)}
+.tip{position:fixed;z-index:60;background:#14171c;color:#fff;font-size:13px;padding:6px 10px;border-radius:8px;pointer-events:none;max-width:280px}
+@media(max-width:1000px){.shell{display:flex;flex-direction:column;align-items:stretch;gap:0}.mainc,.rail{display:contents}.o1{order:1}.o2{order:2}.o3{order:3;margin-top:30px}.o4{order:4}.o5{order:5;margin-top:30px}}
+@media(max-width:900px){.head{grid-template-columns:1fr;align-items:start}.tr{grid-template-columns:minmax(0,1fr) 110px 62px}.tr .m,.tr .h{display:none}.sl{grid-template-columns:1fr 1fr}.br{grid-template-columns:minmax(0,130px) 1fr 52px;gap:10px}}
+@media(max-width:600px){.wrap{padding:0 16px 60px}header{gap:8px;flex-wrap:wrap;height:auto;padding:12px 0}.live{font-size:13px}nav{order:3;width:100%}.figs{gap:22px;justify-content:space-between}.figs b{font-size:20px}.ask form{flex-direction:column}.ask form .btn{text-align:center}.day{padding:14px}.job .t{display:block}.panel{padding:18px 18px 60px}.steps{font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.extra{margin-top:44px;border-top:1px solid var(--line);padding-top:10px;overflow-wrap:anywhere}.extra h2{margin:22px 0 8px}.extra li{padding:4px 0}.extra pre{white-space:pre-wrap;font-size:13px}.extra img{max-width:100%}
+code{background:var(--soft);border-radius:6px;padding:2px 6px;font:13px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}.quote{background:var(--soft);border-radius:14px;padding:14px 16px;font-size:14.5px;margin-top:10px;overflow-wrap:anywhere}
+.menu a{color:inherit;text-decoration:none;display:contents}.menu li:hover{background:var(--soft)}details p{white-space:pre-wrap}.old{color:var(--you)}
+</style></head><body><div id="app"><div class="wrap"><p class="empty">Loading. If this stays, run <code>khoros dashboard</code> once.</p></div></div><noscript>This page needs JavaScript. <code>khoros review</code> shows the same in a terminal.</noscript>
+<script>
+{
+let D=null,V='',AT=0;
+const H=3600,$=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,NAMES={w:'Writing',g:'Tests',r:'Reviews',y:'Waiting for you'};
+const ui={view:'now',open:null,q:'',f:'open',range:'today',menu:false,copied:{}};
+const now=()=>Date.now()/1000,by=id=>D.tasks.find(t=>t.id===id);
+const day0=t=>{const d=new Date(t*1000);d.setHours(0,0,0,0);return d/1000};
+const cl=t=>{const d=new Date(t*1000);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const wd=t=>['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(t*1000).getDay()];
+const date=t=>{const d=new Date(t*1000);return d.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]};
+const when=(t,n)=>day0(t)===day0(n)?cl(t):n-t<6*86400?wd(t)+' '+cl(t):date(t);
+const dur=s=>{s=Math.max(0,Math.round(s));const m=Math.round(s/60);return s<60?s+' s':m<60?m+' min':m<2880?Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':''):Math.round(m/1440)+' days'};
+const word=n=>['No','One','Two','Three','Four','Five','Six'][n]??n,end=(s,n)=>s[2]??n;
+const live=()=>D.run&&['RUNNING','STOPPING','PAUSED','HALTED'].includes(D.run.state);
+const quiet=n=>live()&&D.run.alive&&n-AT>90; // the engine writes every few seconds: this long without it is no good sign
+const mode=n=>{const r=D.run;if(quiet(n))return'lost';if(!live())return'off';if(r.state==='HALTED')return'halt';if(!r.alive)return'dead';if(r.state==='PAUSED')return r.kind==='questions'?'on':['limit','money'].includes(r.kind)?r.kind:'pause';return'on'};
+const need=id=>D.needs.find(x=>x.task===id);
+const state=t=>{const l=t.lane;if(l)return{s:'work',k:l.k,o:l.o,at:l.at,since:l.since,step:l.step};const q=need(t.id);
+ if(t.st==='LANDED')return{s:'done',at:t.land??t.at};if(t.st==='DROPPED'||t.st==='REVERTED')return{s:'dropped',at:t.drop??t.at};
+ if(q&&/BLOCKED|SUBMITTED/.test(t.st))return{s:'you',at:q.at};if(t.st==='CLAIMED'){const a=t.cl?.at(-1)?.[0]??t.at;return{s:'work',k:'w',o:'',at:a,since:a,step:0}}
+ if(t.st==='SUBMITTED')return{s:'sub',at:t.at};return{s:t.st==='DRAFT'?'draft':'next'}};
+const phase=s=>s.step===3?'Merging':s.k==='g'?'Running the tests':s.o==='Fixing'?'Fixing what the reviews found':s.o==='Merging'?'Merging with newer work':s.o==='Verdict'?'Checking the fixes':s.o||'Someone is working on it';
+const LABEL={you:'Needs you',next:'Up next',draft:'Not ready yet',sub:'Waiting to be merged'};
+const btn=(a,l,c='btn')=>'<button type="button" class="'+c+'" data-a="'+esc(a)+'">'+l+'</button>';
+const copyB=(key,cmd,l,c='btn')=>'<button type="button" class="'+c+'" data-a="copy:'+esc(key)+'" data-c="'+esc(cmd)+'">'+(ui.copied[key]?'Copied':esc(l))+'</button>';
+const needV=(N,n)=>N.length?'<section class="need" data-k="need" aria-label="Needs you">'+N.map(x=>{const t=x.task&&by(x.task),k=esc(x.key);return'<div class="ask" data-k="ask-'+k+'" data-new><div class="t"><h3>'+esc(x.h)+'</h3><span class="since num" data-q>waiting '+dur(n-x.at)+'</span></div>'+(t?'<button data-a="open:'+esc(t.id)+'" class="mid">'+esc(t.title)+' <span class="id">'+esc(t.id)+'</span></button>':'')+(x.p?'<p>'+esc(x.p)+'</p>':'')+(x.holds?'<p class="mid" data-k="ho-'+k+'">'+x.holds+(x.holds===1?' other task waits':' other tasks wait')+' for this.</p>':'')+
+ (x.answer?'<form data-k="form-'+k+'"><textarea id="ans-'+k+'" aria-label="Your answer" placeholder="Your answer"></textarea>'+copyB(x.key,'','Answer')+(x.quick?copyB(x.key+'-quick',"khoros answer "+x.task+" '"+x.quick+"'",'Go on','btn quiet'):'')+'</form>':x.cmd?'<div class="row">'+copyB(x.key,x.cmd,x.label)+(t?btn('open:'+t.id,'See the work','btn quiet'):'')+'</div>':'')+
+ (ui.copied[x.key]||ui.copied[x.key+'-quick']?'<p class="mid" data-k="cp-'+k+'">Copied. Paste it into your '+esc(D.name)+' session in Claude Code, or a terminal there.</p>':'')+(x.d?'<details data-k="det-'+k+'"><summary>Technical details</summary><p>'+esc(x.d)+'</p></details>':'')+'</div>'}).join('')+'</section>':'';
+const firstTry=t=>t.cl?.length===1&&!t.ev.some(e=>e[1]==='back');
+const headV=(n,L)=>{const w=L.filter(x=>x.s.s==='work').length,m=mode(n),N=D.needs.length+(m==='lost'?1:0),d=L.filter(x=>x.s.s==='done'&&day0(x.s.at)===day0(n)&&x.t.cl?.length);
+ const a=m==='lost'?'No news from Khoros.':m==='limit'?'Waiting for your Claude limit'+(D.run.until?' until '+esc(D.run.until):'')+'.':m==='money'?'Today’s spending limit is reached.':m==='pause'?'The work is paused.':m==='halt'||m==='dead'?'The work has stopped.':w?word(w)+(w===1?' task':' tasks')+' in progress.':m==='on'?(N?'The work is waiting.':'Picking the next task.'):L.some(x=>x.s.s==='next')?'Nothing is running.':'All ready work is done.';
+ return'<section class="head" data-k="head"><h1>'+a+' <span>'+(N?word(N)+(N===1?' thing needs':' things need')+' you.':'Nothing needs you.')+'</span></h1><div class="figs num"><div><b>'+d.length+'</b><small>landed today</small></div><div><b>'+(d.length?d.filter(x=>firstTry(x.t)).length+' of '+d.length:'–')+'</b><small>on the first try</small></div><div><b>$'+(day0(n)>D.today.start?0:Math.round(D.today.usd))+'</b><small>'+(D.day_usd?'of $'+Math.round(D.day_usd)+' a day':'today')+'</small></div></div></section>'};
+const PZ={login:'Paused: sign-in ending',look:'Paused: results to look at',main:'Paused: main changed',limit:'Claude limit reached',money:'Spending limit reached',questions:'Waiting for answers',checkout:'Waiting to merge',disk:'Paused: disk full',stuck:'Nothing could go on',version:'Paused: new version'};
+const pz=k=>PZ[k]||'Paused';
+// every stretch of work on a task, in the first free lane
+const blocks=n=>{const X0=D.tasks.flatMap(t=>(t.cl||[]).map(([a,b])=>({t,a,b:b??n}))),top=Math.max(...X0.map(x=>x.b)),X=X0.filter(x=>x.b>(top<n-36*H?top:n)-36*H).sort((p,q)=>p.a-q.a),free=[];for(const x of X){let l=free.findIndex(f=>f<=x.a+2);if(l<0)l=free.length;free[l]=x.b;x.l=l}return X};
+const dayV=n=>{const B0=blocks(n),span=(innerWidth<700?3:6)*H,last=B0.length?Math.max(...B0.map(x=>x.b)):0,old=last&&last<n-span+H,ref=old?last:n;if(!last)return'<section class="day" data-k="day"><h2>The day so far</h2><p class="empty">Nothing has run yet.</p></section>';
+ const h0=new Date(ref*1000);h0.setMinutes(0,0,0);const b=h0/1000+H,a=b-span,W=b-a,pc=t=>((Math.min(Math.max(t,a),b)-a)/W*100).toFixed(2)+'%',wid=(p,q)=>(Math.max(0,Math.min(q,b)-Math.max(p,a))/W*100).toFixed(2)+'%';
+ const B=B0.filter(x=>x.b>a&&x.a<b),lanes=Math.max(D.lanes,...B.map(x=>x.l+1));let h='';
+ for(let l=0;l<lanes;l++)h+='<div class="lane" data-k="lane'+l+'">'+B.filter(x=>x.l===l).map(x=>{const p=Math.max(x.a,a),q=Math.max(Math.min(x.b,b),p+60),len=q-p,id=esc(x.t.id);return'<button class="blk" data-k="blk-'+id+'-'+x.a+'" data-a="open:'+id+'" aria-label="'+esc(x.t.title)+'" style="left:'+pc(p)+';width:'+wid(p,q)+'"><span>'+esc(x.t.title)+'</span><em>'+(x.t.s||[]).filter(s=>s[0]!=='y'&&end(s,n)>p&&s[1]<q).map(s=>{const u=Math.max(s[1],p),v=Math.min(end(s,n),q);return'<i class="sg '+s[0]+(s[2]===null?' now':'')+'" data-k="sg-'+id+'-'+s[1]+s[0]+'" data-tip="'+esc((s[0]==='g'?'Tests':s[4])+', '+dur(end(s,n)-s[1]))+'" style="left:'+((u-p)/len*100).toFixed(1)+'%;width:'+((v-u)/len*100).toFixed(1)+'%"></i>'}).join('')+'</em></button>'}).join('')+'</div>';
+ for(const p of D.pauses){const e=p[1]??n;if(p[0]<b&&e>a&&!B.some(x=>x.a<e-30&&x.b>p[0]+30))h+='<div class="pz" data-k="pz'+p[0]+'" data-tip="'+pz(p[2])+'" style="left:'+pc(p[0])+';width:'+wid(p[0],e)+'">'+((Math.min(e,b)-Math.max(p[0],a))/W>.14?pz(p[2]):'')+'</div>'}
+ for(let t=a;t<b;t+=H)h+='<span class="tick num" data-q data-k="tk'+t+'" style="left:'+pc(t)+'">'+cl(t)+'</span>';
+ return'<section class="day" data-k="day"><div class="bar"><h2>'+(old?'Last worked, '+(day0(last)===day0(n)?'today':wd(last)+' '+date(last)):'The day so far')+'</h2><div class="key"><span><i class="w"></i>Writing</span><span><i class="g"></i>Tests</span><span><i class="r"></i>Reviews</span></div></div><div class="lanes">'+h+(old?'':'<div class="nowl" data-k="nowl" style="left:'+pc(n)+'"></div>')+'</div></section>'};
+const steps=s=>{const fix=s.o==='Fixing';return'<ol class="steps">'+['Write','Test','Review','Merge'].map((l,j)=>'<li class="'+(j<s.step||fix&&(j===1||j===2)?'d':'')+(j===s.step?' c '+s.k:'')+'">'+(fix&&j===0?'Fix':l)+'</li>').join('')+'</ol>'};
+const jobV=(t,s,n)=>'<button class="job" data-k="job-'+esc(t.id)+'" data-flip data-new data-a="open:'+esc(t.id)+'"><div class="t"><div><strong>'+esc(t.title)+'</strong><span class="id">'+esc(t.id)+'</span></div><span class="mid num" data-q style="white-space:nowrap">'+dur(n-s.since)+'</span></div>'+steps(s)+'<p class="mid" style="margin-top:12px">'+esc(phase(s))+'<span data-q class="num"> for '+dur(n-s.at)+'</span></p></button>';
+const feedV=(n,c)=>{const o=[],M={back:'Sent back by the tests',ask:'Has a question for you',answer:'You answered',hold:'Waits for your OK',ok:'You approved it',land:'Landed',retry:'Starting over'};
+ for(const t of D.tasks){for(const e of t.ev||[])if(M[e[1]])o.push([e[0],M[e[1]],t,e[1]]);for(const s of t.s||[])if(s[4]==='Fixing'){const g=t.s.filter(x=>x[0]==='g'&&x[2]!==null&&x[2]<=s[1]).at(-1),c=t.f.filter(f=>f[0]<=s[1]+5&&(!g||f[0]>=g[2])).length;if(c)o.push([s[1],'Reviews found '+c+(c===1?' problem':' problems'),t,'find'])}}
+ for(const p of D.pauses)o.push([p[0],pz(p[2]),null,'pz']);const F=o.sort((a,b)=>b[0]-a[0]).slice(0,c);
+ return F.length?'<ul>'+F.map(([at,m,t,k])=>'<li data-k="f-'+at+k+esc(t?t.id:'')+'" data-new data-flip><button class="line '+(/ask|hold|pz/.test(k)?'ask0':k)+'"'+(t?' data-a="open:'+esc(t.id)+'"':'')+'><time class="num">'+(day0(at)===day0(n)?cl(at):n-at<6*86400?wd(at):date(at))+'</time><span><b>'+m+'</b>'+(t?'<br><span class="mid">'+esc(t.title)+'</span>':'')+'</span></button></li>').join('')+'</ul>':'<p class="empty">Nothing yet.</p>'};
+const nextV=L=>{const N=L.filter(x=>/next|sub/.test(x.s.s)),R=L.filter(x=>x.s.s==='draft');const wait=t=>{const d=t.deps.filter(d=>{const y=by(d);return y&&y.st!=='LANDED'});return d.length?'after '+esc(d.join(' and ')):'can start now'};
+ return(N.length?'<ul>'+N.slice(0,8).map(({t,s})=>'<li class="nx" data-k="nx-'+esc(t.id)+'" data-flip data-new><button data-a="open:'+esc(t.id)+'">'+esc(t.title)+' <span class="id">'+esc(t.id)+'</span></button><span class="mid" style="font-size:14px">'+(s.s==='sub'?'to be merged':wait(t))+'</span></li>').join('')+'</ul>'+(N.length>8?btn('view:work','and '+(N.length-8)+' more','mid'):''):'<p class="empty">Nothing is queued.</p>')+
+ (R.length?'<h2 class="gap" data-k="dh">Not ready yet</h2><ul data-k="dl">'+R.slice(0,8).map(({t})=>'<li class="nx" data-k="nx-'+esc(t.id)+'" data-flip><button data-a="open:'+esc(t.id)+'">'+esc(t.title)+' <span class="id">'+esc(t.id)+'</span></button>'+(t.defined?copyB('r-'+t.id,'khoros task ready '+t.id,'Make ready','btn quiet small'):'<span class="mid" style="font-size:14px">needs details</span>')+'</li>').join('')+'</ul>'+(R.length>8?btn('view:work','and '+(R.length-8)+' more','mid'):''):'')};
+const limW=(k,name,u,reset,len,at,n)=>{let c='',pace='';u=Math.round(u);if(n>=reset)return'<div class="lw" data-k="lw'+k+'"><div class="u"><span>'+name+'</span><b class="num">0% used</b></div><span class="track"><i style="width:0%"></i></span><p>It has reset. The next step brings a new figure.</p></div>';
+ const st=reset-len,el=(at-st)/len,proj=el>.1?u/el:0;if(u>=100){c='high';pace='Used up'}else if(proj>100){c=u>=90?'high':'mid2';const o=st+(at-st)*100/u;pace='At this pace it runs out '+(len>86400?wd(o)+' ':'')+'around '+cl(o)}else{c=u>=90?'high':u>=75?'mid2':'';pace=proj?'At this pace, about '+Math.round(proj)+'% by then':'Just started'}
+ return'<div class="lw '+c+'" data-k="lw'+k+'"><div class="u"><span>'+name+'</span><b class="num">'+u+'% used</b></div><span class="track" role="img" aria-label="'+u+'% used"><i style="width:'+Math.min(100,u)+'%"></i></span><p class="num">Resets '+(len>86400?wd(reset)+' ':'at ')+cl(reset)+'<span data-q>, in '+dur(reset-n)+'</span></p><p class="pace num">'+pace+'</p></div>'};
+const limV=n=>{const x=D.lim;return'<section class="lim o3" data-k="lim" aria-label="Claude limits"><h2>Claude limits</h2>'+(x?limW('5','5 hours',x[1],x[2],5*H,x[0],n)+limW('7','Week',x[3],x[4],7*86400,x[0],n)+'<p class="foot num">Read '+(n-x[0]<20*H?'at '+cl(x[0]):when(x[0],n))+'. Counts all your Claude use, not only Khoros.</p>':'<p class="foot">Known after the first step of a run.</p>')+'</section>'};
+const nowV=(n,L)=>{const W=L.filter(x=>x.s.s==='work'),m=mode(n),lost=m==='lost'?[{key:'lost',at:AT,h:'Khoros gave no news for a while',p:'Its engine may have stopped, or the computer was asleep. Starting it again does no harm.',cmd:'khoros run resume',label:'Copy “start again”'}]:[];
+ return headV(n,L)+'<div class="shell" data-k="shell"><div class="mainc" data-k="mainc"><div class="o1" data-k="top">'+needV([...lost,...D.needs],n)+dayV(n)+'</div><div class="stack o2" data-k="wn"><h2>Working now</h2>'+(W.length?W.map(x=>jobV(x.t,x.s,n)).join(''):'<p class="empty" data-k="nw">'+(m==='on'?'Between two tasks.':'Nothing is running.'+(m==='off'&&L.some(x=>x.s.s==='next')?' Start with <code>khoros run</code>.':''))+'</p>')+'</div><div class="o4" data-k="un"><h2 class="gap">Up next</h2>'+nextV(L)+'</div></div><aside class="rail" data-k="rail">'+limV(n)+'<div class="o5" data-k="lt"><h2 style="margin-bottom:6px">Latest</h2>'+feedV(n,10)+'</div></aside></div>'};
+const sums=(t,n,ok=()=>1)=>{if(!t.s)return t.tot||{};const o={};for(const s of t.s)if(ok(s[1]))o[s[0]]=(o[s[0]]||0)+end(s,n)-s[1];return o};
+const work=o=>(o.w||0)+(o.g||0)+(o.r||0);
+const storyV=(t,n)=>{const s=state(t),S=t.s||[],st={done:'Landed '+when(s.at||0,n),dropped:t.st==='REVERTED'?'Taken back':'Dropped',work:s.s==='work'?phase(s):''}[s.s]||LABEL[s.s],o=work(sums(t,n)),l=t.lane,cost=t.cost;
+ return'<div class="story" data-k="story-'+esc(t.id)+'"><span class="id">'+esc(t.id)+'</span><h3>'+esc(t.title)+'</h3><p class="mid num">'+st+(o?'<span data-q>. '+(cost?'$'+cost.toFixed(2)+', ':'')+dur(o)+' of work</span>':'')+(t.tier==='T2'?'. Extra reviews, because it touches risky parts':'')+'</p>'+(t.why&&s.s==='dropped'?'<p style="margin-top:10px">'+esc(t.why)+'</p>':'')+
+ (l&&l.says?'<h2>Right now</h2><div class="quote" data-k="says">'+esc(l.says)+(l.doing?'<br><span class="mid">'+esc(l.doing)+'</span>':'')+'</div>':'')+(t.sum&&/done|you|sub/.test(s.s)?'<p style="margin-top:12px">'+esc(t.sum)+'</p>':'')+
+ (S.length?'<h2>What happened</h2><ul>'+S.map(x=>'<li class="st" data-k="st-'+x[1]+x[0]+'" data-new><time class="num">'+cl(x[1])+'</time><i class="'+x[0]+'"></i><span>'+(x[0]==='g'?(x[2]===null?(x[4]==='Merging'?'Merging':'Tests'):'Tests '+esc(x[4])):esc(x[4]))+'</span><span class="mid num" data-q>'+dur(end(x,n)-x[1])+'</span></li>').join('')+'</ul>':'')+
+ (t.f?.length?'<h2>What the reviews found</h2><ul class="bul">'+t.f.map((f,i)=>'<li data-k="fi'+i+'"><span class="sev '+(f[1]==='high'?'high':'')+'">'+esc({high:'Serious',medium:'Medium',low:'Small'}[f[1]]||f[1])+'</span>'+(f[3]?' <span class="mid">in '+esc(f[3])+'</span>':'')+'<br>'+esc(f[2])+'</li>').join('')+'</ul>':'')+
+ (t.ac?.length?'<h2>What it must do</h2><ul class="bul">'+t.ac.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul>':'')+'</div>'};
+const mini=(o,mx)=>{const k=['w','g','r','y'].map(k=>[k,o[k]||0]).filter(x=>x[1]),tot=k.reduce((c,x)=>c+x[1],0);return'<span class="mini" style="width:'+(mx?tot/mx*100:100).toFixed(1)+'%">'+k.map(([c,v])=>'<i class="'+c+'" data-tip="'+NAMES[c]+', '+dur(v)+'" style="flex:'+Math.max(1,Math.round(v/10))+' 0 0"></i>').join('')+'</span>'};
+const workV=(n,L)=>{const F={open:s=>/you|work|next|draft|sub/.test(s),done:s=>s==='done',dropped:s=>s==='dropped',all:()=>1},ord={you:0,work:1,sub:2,next:3,draft:4,done:5,dropped:6},q=ui.q.toLowerCase();
+ const X=L.filter(x=>F[ui.f](x.s.s)&&(x.t.id+' '+x.t.title).toLowerCase().includes(q)).sort((a,b)=>ord[a.s.s]-ord[b.s.s]||(b.s.at||0)-(a.s.at||0));
+ return'<section class="head" data-k="wh"><h1>All work</h1></section><div class="tools" data-k="tools"><input id="q" type="search" placeholder="Find a task" aria-label="Find a task"><div class="seg">'+[['open','Open'],['done','Landed'],['dropped','Dropped'],['all','All']].map(([k,l])=>'<button data-a="f:'+k+'" aria-pressed="'+(ui.f===k)+'">'+l+' <span class="num">'+L.filter(x=>F[k](x.s.s)).length+'</span></button>').join('')+'</div></div><div data-k="tbl">'+(X.length?X.map(({t,s})=>{const o=sums(t,n),w=work(o);return'<button class="tr" data-k="tr-'+esc(t.id)+'" data-flip data-a="open:'+esc(t.id)+'"><span><strong>'+esc(t.title)+'</strong><span class="id">'+esc(t.id)+'</span></span><span class="mid">'+(s.s==='work'?esc(phase(s)):s.s==='done'?'Landed '+when(s.at,n):s.s==='dropped'?(t.st==='REVERTED'?'Taken back':'Dropped'):LABEL[s.s])+'</span><span class="m">'+(w?mini(o):'')+'</span><span class="mid num h" data-q>'+(w?dur(w):'')+'</span><span class="mid num h">'+(t.cost?'$'+t.cost.toFixed(2):'')+'</span></button>'}).join(''):'<p class="empty">'+(q?'No task matches.':'Nothing here.')+'</p>')+'</div>'};
+const insV=(n,L)=>{const from=ui.range==='today'?day0(n):day0(n)-6*86400,ok=a=>a>=from,k={w:0,g:0,r:0,y:0};for(const t of D.tasks){const o=t.s?sums(t,n,ok):{};for(const c in o)k[c]+=o[c]}
+ const all=work(k),top=['w','g','r'].sort((a,b)=>k[b]-k[a])[0],X=L.filter(x=>x.s.s==='done'&&x.t.s?.length&&ok(x.s.at)).map(x=>{const o=sums(x.t,n);return{t:x.t,o,m:work(o)+(o.y||0)}}).sort((a,b)=>b.m-a.m).slice(0,12),mx=X[0]?.m||1,F=L.filter(x=>x.s.s==='done'&&x.t.cl?.length&&ok(x.s.at)),notes=[];
+ if(D.audits[0])notes.push(D.audits[0]+(D.audits[0]===1?' landed task is':' landed tasks are')+' picked for a check by you'+(D.audits[1]?', '+D.audits[1]+' for more than a week':'')+': <code>khoros review</code> lists them.');if(D.missing)notes.push('Some history is missing, so figures can be too low: <code>khoros ledger backfill</code>.');
+ return'<section class="head" data-k="ih"><h1>'+(all?{w:'Writing',g:'Running tests',r:'Reviewing'}[top]+' takes most of the time: '+Math.round(k[top]/all*100)+'%':'No work yet in this period')+'</h1><div class="seg">'+[['today','Today'],['week','7 days']].map(([v,l])=>'<button data-a="range:'+v+'" aria-pressed="'+(ui.range===v)+'">'+l+'</button>').join('')+'</div></section>'+
+ (all?'<div class="share" data-k="share">'+['w','g','r','y'].filter(c=>k[c]).map(c=>'<div class="'+c+'" data-k="sh'+c+'" data-tip="'+NAMES[c]+', '+dur(k[c])+'" style="flex:'+Math.max(1,Math.round(k[c]/10))+' 0 0"></div>').join('')+'</div><div class="sl num" data-k="sl">'+['w','g','r','y'].map(c=>'<div><b data-q>'+dur(k[c])+'</b><span class="mid key"><span><i class="'+c+'"></i>'+NAMES[c]+'</span></span></div>').join('')+'</div>':'')+
+ (F.length?'<p data-k="ft" class="num" style="margin-bottom:34px">'+F.length+(F.length===1?' task':' tasks')+' landed, '+F.filter(x=>firstTry(x.t)).length+' on the first try. They cost $'+F.reduce((c,x)=>c+x.t.cost,0).toFixed(0)+' at list prices.</p>':'')+
+ (X.length?'<h2 data-k="lh" style="margin-bottom:10px">The longest tasks</h2><div data-k="lb">'+X.map(({t,o,m})=>'<button class="br" data-k="br-'+esc(t.id)+'" data-flip data-a="open:'+esc(t.id)+'"><strong>'+esc(t.title)+'</strong><span>'+mini(o,mx)+'</span><span class="mid num" style="text-align:end;white-space:nowrap">'+dur(m).replace(' min','m').replace(' h','h')+'</span></button>').join('')+'</div><p class="mid" data-k="ln" style="margin-top:14px;font-size:14px">Tests that workers run while writing count as writing here.</p>':'')+
+ (notes.length?'<p class="mid" data-k="nt" style="margin-top:24px;font-size:14px">'+notes.join('<br>')+'</p>':'')+(D.extra?'<div class="extra" data-k="extra">'+D.extra+'</div>':'')};
+const PILL={on:['on','Working'],off:['','Idle'],pause:['stop','Paused'],halt:['stop','Stopped'],dead:['stop','Stopped'],lost:['stop','No news'],limit:['stop','Waiting for limit'],money:['stop','Waiting for tomorrow']};
+const page=n=>{const L=D.tasks.map(t=>({t,s:state(t)})),m=mode(n),P=m==='on'&&D.needs.length&&!L.some(x=>x.t.lane)?['stop','Waiting']:PILL[m],v=ui.view,T=ui.open&&by(ui.open);
+ return'<div class="wrap" data-k="wrap"><header data-k="hd"><span class="brand"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9.5" fill="none" stroke="#14171c" stroke-width="3" stroke-dasharray="44 16" stroke-linecap="round" transform="rotate(-60 11 11)"/><circle cx="11" cy="11" r="3" fill="#257de0"/></svg>Khoros</span>'+(D.projects.length?'<button class="proj" data-a="menu" aria-expanded="'+ui.menu+'">'+esc(D.name)+' <span class="mid" aria-hidden="true">▾</span></button>':'<span class="proj">'+esc(D.name)+'</span>')+(ui.menu?'<ul class="menu" data-k="menu"><li class="on"><span>'+esc(D.name)+'</span><span class="mid">'+P[1]+'</span></li>'+D.projects.map(p=>'<li><a href="'+esc(p.url)+'"><span>'+esc(p.name)+'</span><span class="mid">'+(p.needs?p.needs+(p.needs===1?' needs you':' need you'):'')+'</span></a></li>').join('')+'</ul>':'')+
+ '<nav aria-label="Views">'+[['now','Now'],['work','All work'],['ins','Insights']].map(([k,l])=>'<button data-a="view:'+k+'"'+(v===k?' aria-current="page"':'')+'>'+l+'</button>').join('')+'</nav><span class="live" role="status"><i class="dot '+P[0]+'"></i>'+P[1]+'</span></header><main data-k="v-'+v+'">'+{now:nowV,work:workV,ins:insV}[v](n,L)+'</main></div>'+
+ (T?'<aside class="panel" data-k="panel" role="dialog" aria-label="Task"><button class="x" data-a="close" aria-label="Close">×</button>'+storyV(T,n)+'</aside>':'')};
+// Only what differs is touched: the same elements stay, and with them scroll, focus, open details and typed text.
+let pool,first=true,fresh=[];
+const key=e=>e.nodeType===1?e.dataset.k:undefined;
+const hit=e=>{if(first||calm||!e||e.closest('[data-q]')||e.closest('.steps'))return;e.animate([{opacity:.35},{opacity:1}],{duration:500})};
+const morph=(a,b)=>{for(const x of[...b.attributes])if(a.getAttribute(x.name)!==x.value)a.setAttribute(x.name,x.value);for(const x of[...a.attributes])if(!b.hasAttribute(x.name)&&!(a.nodeName==='DETAILS'&&x.name==='open')&&!(a.nodeName==='TEXTAREA'&&x.name==='style'))a.removeAttribute(x.name);if(a.nodeName==='TEXTAREA')return;
+ let cur=a.firstChild;for(const n of[...b.childNodes]){const k=key(n);let m=null;if(k!==undefined){m=pool.get(k)||null;if(m&&m.nodeName!==n.nodeName)m=null}else if(cur&&key(cur)===undefined&&cur.nodeName===n.nodeName)m=cur;
+  if(!m){a.insertBefore(n,cur);if(n.nodeType===1){if(n.dataset.new!==undefined)fresh.push(n);for(const y of n.querySelectorAll('[data-k]'))if(pool.has(y.dataset.k)){const o=pool.get(y.dataset.k);if(o!==y&&o.nodeName===y.nodeName){morph(o,y.cloneNode(true));y.replaceWith(o)}}}continue}
+  if(m===cur)cur=cur.nextSibling;else a.insertBefore(m,cur);
+  if(m.nodeType===3){if(m.nodeValue!==n.nodeValue){m.nodeValue=n.nodeValue;hit(m.parentElement)}}else morph(m,n)}
+ while(cur){const x=cur.nextSibling;cur.remove();cur=x}};
+const put=(el,html)=>{pool=new Map([...el.querySelectorAll('[data-k]')].map(e=>[e.dataset.k,e]));fresh=[];const was=new Map([...el.querySelectorAll('[data-flip]')].map(e=>[e,e.getBoundingClientRect()])),t=document.createElement('template');t.innerHTML='<div>'+html+'</div>';const root=t.content.firstChild;for(const x of[...el.attributes])root.setAttribute(x.name,x.value);morph(el,root);
+ if(first||calm)return;for(const[e,r]of was)if(e.isConnected){const q=e.getBoundingClientRect(),x=r.left-q.left,y=r.top-q.top;if((Math.abs(x)>2||Math.abs(y)>2)&&Math.abs(y)<1500)e.animate([{transform:'translate('+x+'px,'+y+'px)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'})}
+ for(const e of fresh)e.animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:380,easing:'ease-out'})};
+const draw=()=>{if(!D)return;const m=$('main')?.dataset.k;put($('#app'),page(now()));document.title=(D.needs.length?'('+D.needs.length+') ':'')+D.name+' · Khoros';if(m&&m!==$('main').dataset.k)scrollTo(0,0);first=false};
+globalThis.khorosData=(v,at,d)=>{AT=at;if(v===V)return;V=v;D=d;draw()};
+const load=()=>{const s=document.createElement('script');s.src='dashboard-data.js?'+Date.now();s.onload=s.onerror=()=>s.remove();document.head.append(s)};
+const quote=s=>"'"+s.replaceAll("'","'\\''")+"'";
+const act={open:v=>{ui.open=v},close:()=>{ui.open=null},view:v=>{ui.view=v;ui.open=null},f:v=>{ui.f=v},range:v=>{ui.range=v},menu:()=>{ui.menu=!ui.menu},
+ copy:(v,b)=>{let c=b.dataset.c;if(!c){const a=document.getElementById('ans-'+v);if(!a.value.trim()){a.focus();return}c='khoros answer '+v+' '+quote(a.value.trim())}
+  const done=()=>{ui.copied[v]=1;draw();setTimeout(()=>{delete ui.copied[v];draw()},8000)},old=()=>{const t=document.createElement('textarea');t.value=c;document.body.append(t);t.select();document.execCommand('copy');t.remove();done()};navigator.clipboard?navigator.clipboard.writeText(c).then(done,old):old()}};
+let from=null;const shut=()=>{ui.open=null;ui.menu=false;draw();from?.isConnected&&from.focus({preventScroll:true})};
+addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b){if(ui.menu&&!e.target.closest('.menu')){ui.menu=false;draw()}return}const i=b.dataset.a.indexOf(':'),a=i<0?b.dataset.a:b.dataset.a.slice(0,i);if(a!=='menu')ui.menu=false;if(a==='close')return shut();if(a==='open'&&!ui.open)from=b;act[a](b.dataset.a.slice(i+1),b);draw();if(a==='open')$('.x')?.focus({preventScroll:true})});
+addEventListener('submit',e=>e.preventDefault());
+addEventListener('input',e=>{if(e.target.id==='q'){ui.q=e.target.value;draw()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&(ui.open||ui.menu))shut();if(e.key==='/'&&D&&!/INPUT|TEXTAREA/.test(e.target.nodeName)){e.preventDefault();ui.view='work';ui.open=null;draw();$('#q').focus()}});
+const tip=document.createElement('div');tip.className='tip';tip.hidden=true;document.body.append(tip);
+addEventListener('pointermove',e=>{const t=e.target.closest?.('[data-tip]');tip.hidden=!t;if(t){tip.textContent=t.dataset.tip;tip.style.left=Math.min(e.clientX+12,innerWidth-200)+'px';tip.style.top=(e.clientY-38)+'px'}});
+addEventListener('resize',draw);addEventListener('visibilitychange',()=>{if(!document.hidden){load();draw()}});
+const h=new URLSearchParams(location.hash.slice(1));if(['work','ins'].includes(h.get('v')))ui.view=h.get('v');if(h.get('t'))ui.open=h.get('t');
+load();setInterval(()=>{if(!document.hidden)load()},2000);setInterval(()=>{if(!document.hidden)draw()},5000);
+}
+</script></body></html>

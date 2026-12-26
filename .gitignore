@@ -1,0 +1,46 @@
+# Secrets & Environment Files
+.env
+.env.*
+*.pem
+*.key
+*.keystore
+id_rsa*
+id_ed25519*
+
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+
+# Android & Gradle
+.gradle/
+build/
+*/build/
+*.apk
+*.aab
+
+# KMP & Kotlin
+.idea/
+*.iml
+.kotlin/
+
+# Node & Web
+node_modules/
+.npm/
+
+# OS and Scratch files
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+.worktrees/
+

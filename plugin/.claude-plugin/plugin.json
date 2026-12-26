@@ -1,0 +1,5 @@
+{
+  "name": "khoros",
+  "version": "7.0.0",
+  "description": "Quality gate for Claude Code: the agent cannot stop on code it broke or tests it weakened, and large changes get a fresh-context review before delivery."
+}
