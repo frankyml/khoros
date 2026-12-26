@@ -1,7 +1,7 @@
 # Khoros
 
-Khoros is a quality gate on top of Claude Code. The design record is `docs/rfc/khoros-v5.md`.
-
+Khoros is a small local software factory on top of Claude Code: a quality gate, a task board and a run engine. The design
+record is `docs/rfc/khoros-v6.md`; every rule and setting is in `docs/reference.md`.
 ## Verification
 - The Stop hook (`plugin/bin/khoros-gate stop`) verifies what this session changed: static checks and the
   project's tests. It blocks the stop on new failures and asks for `/code-review` after large changes.
@@ -11,7 +11,7 @@ Khoros is a quality gate on top of Claude Code. The design record is `docs/rfc/k
 
 ## Layout
 - `plugin/` is the only copy of the code: `bin/khoros`, `bin/khoros-gate`, `_harness/verifier.py`,
-  `_harness/board.py` (task board), `hooks/`, `skills/long-task/`, `skills/run/`.
+  `_harness/board.py` (task board), `_harness/engine.py` (runs), `_harness/sandbox.py`, `_harness/dashboard.py`, `hooks/`, `skills/long-task/`, `skills/run/`.
   `bin/` at the repo root holds symlinks into it, plus `khoros-launcher`. `.harness/` holds only `config.yaml`.
 - Release: committing a version bump (both manifests) is the release. Claude Code reads this repo's
   `plugin/` folder and copies the committed version at the next session start or reload in any project, with

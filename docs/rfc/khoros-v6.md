@@ -2,7 +2,7 @@
 
 - Status: draft (2026-12-06), branch `rfc/khoros-v6`. Revised the same day after three independent reviews (technical
   feasibility, red team, product fit and measurement; §10). Amended 2026-12-07 with what building P-1 to P5 decided
-  and taught (§10.1). Not released: no version bump until a phase ships.
+  and taught (§10.1). Released as Khoros 7.0.0 on 2026-12-26.
 - Builds on [khoros-v5.md](khoros-v5.md). Keeps its goal (quality of delivery first, Q1–Q5), its evidence discipline and
   "code over prompt". Changes what Khoros is: from a gate around a session to a factory that runs work end to end.
 

@@ -5,6 +5,7 @@
   PreInvocation, Stop), calling the same gate with `--host antigravity`.
 - `bin/khoros-gate`: the gate. `bin/khoros`: the CLI (`verify`, `doctor`, `init`, `pre-push`).
 - `_harness/verifier.py`: the checks both of them run. `_harness/board.py`: the task board.
+- `_harness/engine.py`: the run engine. `_harness/sandbox.py`: its sandbox. `_harness/dashboard.py`: the dashboard.
 - `skills/long-task/`: how to work from the task board. `skills/run/`: how to drive `khoros run` for the user. Everything is stdlib Python 3; nothing is vendored into projects.
 
 The gate runs the repo's test and lint commands from a hook, without a Claude Code permission prompt. Enable
@@ -12,16 +13,16 @@ the plugin only in repos you trust, or set `verify.gate: off` / `KHOROS_GATE=off
 
 Install from a local checkout, for one repo only (run inside that repo):
 
-    claude plugin install khoros --marketplace /path/to/personal-development-harness --scope local
+    claude plugin install khoros --marketplace /path/to/khoros --scope local
 
 In Antigravity:
 
-    agy plugin install /path/to/personal-development-harness/plugin
+    agy plugin install /path/to/khoros/plugin
 
 For the `khoros` command, install the launcher (a copy, not a symlink). It runs the installed plugin, so an
 edit in this repo reaches your projects only when you release it:
 
-    install -m 755 /path/to/personal-development-harness/bin/khoros-launcher ~/.local/bin/khoros
+    install -m 755 /path/to/khoros/bin/khoros-launcher ~/.local/bin/khoros
 
 `KHOROS_HOME=/path/to/plugin khoros ...` runs a development copy on purpose; `bin/khoros` in this repo runs the
 working copy directly. `khoros doctor` warns when the `khoros` on PATH is a working copy.
